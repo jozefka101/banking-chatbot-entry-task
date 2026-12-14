@@ -3,15 +3,17 @@ welcome:
   name: Welcome
   message: >
     Welcome! I am a demo banking assistant. I can help with card blocking,
-    loan information, account-data limitations or connecting you to a human agent.
+    card limits, loans, payments and transfers, savings, standing orders,
+    the "Najbrzi prst" prize game, account-data limitations or connecting you
+    to a human agent.
 
 routes:
   - id: card_blocking
     name: Card Blocking
     description: User wants to block, freeze, or report a lost or stolen card.
-    type: rag
-    corpus:
-      - corpus/card_blocking.md
+    # Static on purpose: a security-sensitive answer must always be the same and must
+    # never claim to block the card or ask for card data (the LLM version did both).
+    type: static
     examples:
       - I lost my card
       - My card was stolen
@@ -19,8 +21,16 @@ routes:
       - Freeze my credit card
       - Someone used my card without permission
       - I think my card has been compromised
-    response_style: >
-      Be calm, concise, and action-oriented. Tell the user what to do immediately.
+    static_response: >
+      Please block your card immediately so that nobody can use it.
+      In mobile banking: open Cards, select the card and choose Block card; the block
+      applies immediately.
+      In internet banking: open Cards, select the card and choose Block card.
+      You can also call customer support; the number is shown in mobile banking and on
+      the bank's website.
+      If you see transactions you did not make, report them to the bank as soon as possible.
+      This demo assistant cannot block your card and cannot see your card or account data.
+      Never share your card number, PIN, CVV, passwords or one-time codes in a chat.
 
   - id: loan_info
     name: Loan Information
@@ -34,8 +44,11 @@ routes:
       - What is the interest rate for a personal loan?
       - What documents do I need for a loan?
       - Am I eligible for a loan?
+      - How much could I borrow?
     response_style: >
       Explain loan information clearly and mention that exact eligibility depends on bank assessment.
+      Never state an interest rate, amount or repayment term: none are given in this demo.
+      If asked for one, say it is set individually and suggest a branch or loan advisor.
 
   - id: account_balance
     name: Account Balance
@@ -47,6 +60,7 @@ routes:
       - Show my latest transactions
       - Did my salary arrive?
       - Can you show my spending this month?
+      - What is the balance of my savings account?
     static_response: >
       I cannot access real account data in this demo. In a real banking system,
       this route would call a secure account API after user authentication.
@@ -81,6 +95,154 @@ routes:
     handoff_message: >
       I understand. I will mark this conversation for handoff to a human agent.
       In a real banking system, a support representative would continue from here.
+
+  - id: payments_transfers
+    name: Payments and Transfers
+    description: >
+      User asks how to make a payment or money transfer, about SEPA, instant or
+      international transfers, transfer fees, execution times or required payment details.
+    type: rag
+    corpus:
+      - corpus/payments_transfers.md
+    examples:
+      - How do I make a SEPA payment?
+      - How much does it cost to send money to another bank?
+      - When will my payment reach the recipient?
+      - Do you offer instant payments?
+      - I need to send money to a relative in Canada
+      - What is a SWIFT transfer?
+      - Do I need a BIC code to pay someone?
+      - What details do I need for an international payment?
+      - Can I cancel a payment I already sent?
+    response_style: >
+      Be clear and practical. Name the payment type that fits the user's question,
+      then give its fee and execution time from the context. Mention that amounts are demo values.
+      Do not calculate fees yourself. If the route action context gives exact fees, use them.
+      Otherwise quote the fee rule and say the exact fee is shown before the payment is confirmed.
+    # Calculates exact fees when the message contains an amount (LLM arithmetic was unreliable).
+    # Keep these values in sync with corpus/payments_transfers.md.
+    on_enter:
+      script: actions/transfer_fee.py
+      timeout_seconds: 5
+      config:
+        international_fee_percent: 0.5
+        international_fee_min: 10.00
+        international_fee_max: 50.00
+        sepa_fee_online: 0.00
+        sepa_fee_branch: 1.50
+
+  - id: card_limits
+    name: Card Limits
+    description: >
+      User asks about card limits: daily ATM withdrawal limit, spending or online payment
+      limit, contactless limit, or how to raise or change a card limit.
+    type: rag
+    corpus:
+      - corpus/card_limits.md
+    examples:
+      - What is my card withdrawal limit?
+      - How much can I withdraw from a cash machine?
+      - Can I change my card limit?
+      - My card payment limit is too low
+      - How much can I spend with my card in one day?
+      - Up to what amount can I tap my card without entering the PIN?
+      - I need a higher limit for a big purchase
+    response_style: >
+      Give the relevant limit and explain how to change it in mobile banking.
+      Keep ATM withdrawal limits and payment limits separate; never apply one to the other.
+      Describe only the menu path given in the context, not other buttons or screens.
+      Mention that amounts are demo values. Mention blocking the card only if the user
+      says the card was lost, stolen or misused.
+
+  - id: savings_accounts
+    name: Savings Accounts
+    description: >
+      User asks about saving money: savings accounts, term deposits, savings interest rates,
+      children's savings accounts, or deposit insurance.
+    type: rag
+    corpus:
+      - corpus/savings_accounts.md
+    examples:
+      - What savings accounts do you have?
+      - How much interest do I get on my savings?
+      - I want to open a term deposit
+      - Can my son have his own savings account?
+      - I want to start saving for my kid's future
+      - What is the best way to save money with your bank?
+      - Are my deposits insured?
+      - What happens if I break my deposit before it matures?
+    response_style: >
+      Explain the savings options that match the question, with the interest rate and
+      conditions from the context. Mention that interest rates are demo values.
+
+  - id: standing_orders
+    name: Standing Orders
+    description: >
+      User wants to create, change or cancel a standing order, that is a regular
+      automatic payment of a fixed amount on a set date.
+    type: static
+    examples:
+      - What is a standing order?
+      - I want to pay my rent automatically every month
+      - How do I stop a standing order?
+      - Can I edit my regular payment?
+      - Set up a recurring transfer to my savings
+    static_response: >
+      You can manage standing orders yourself in mobile or internet banking under
+      Payments > Standing orders. There you can create a new standing order (recipient,
+      IBAN, amount, payment day and end date), change the amount, date or end date of an
+      existing one, or cancel it. A change or cancellation made at least one business day
+      before the next payment date applies to that payment. You can also do this at any
+      branch. In this demo I cannot see or change your standing orders.
+
+  - id: najbrzi_prst
+    name: Najbrzi prst Prize Game
+    description: >
+      User wants to enter the "Najbrzi prst" (fastest finger) prize game, or asks
+      about it: rules, prizes, who can take part, how winners are chosen.
+    type: rag
+    corpus:
+      - corpus/pravila_nagradne_igre_najbrzi_prst.md
+    examples:
+      # Requests to enter
+      - I want to enter the prize game
+      - Sign me up for the Najbrzi prst contest
+      - I'd like to take part in the fastest finger game
+      - Count me in for the giveaway
+      - Register me for the prize draw
+      - Enter me into the competition, please
+      - I want to participate in Najbrži prst
+      # Questions about the game
+      - What are the rules of the prize game?
+      - What prizes can I win in the contest?
+      - Who can take part in Najbrzi prst?
+      - How are the winners of the giveaway chosen?
+      - When does the fastest finger game end?
+      - Do I have to pay to join the prize game?
+    response_style: >
+      Answer in English, briefly, using only the rules (they are written in Croatian).
+      Key facts: only known (signed-in) users can take part, anonymous users cannot;
+      each user can enter once and win at most one prize; the first six valid entries
+      win a car, a laptop, a mobile phone and three keychains, in that order.
+      The user's entry could not be checked or recorded right now: say so clearly,
+      never say or suggest whether this user has entered or won, and suggest trying again.
+    # The action always returns a fixed answer: an entry result for an explicit request
+    # to enter, otherwise a rules summary (and the user's own status, read-only).
+    # The LLM and the rules document are used only if the action cannot run.
+    on_enter:
+      script: actions/contest_entry.py
+      timeout_seconds: 5
+      config:
+        # Change contest_id to start a new, empty instance of the game.
+        # Earlier instances stay in Redis for auditing.
+        contest_id: najbrzi_prst_2026
+        prizes:
+          - car
+          - laptop
+          - mobile phone
+          - keychain
+          - keychain
+          - keychain
 
   - id: redis_counter
     name: Redis Counter Demo
@@ -132,4 +294,5 @@ fallback:
   id: fallback
   response: >
     I am not sure which banking topic this belongs to. Could you rephrase your question
-    or ask about card blocking, loans, account balance, or general banking help?
+    or ask about cards, loans, payments, savings, standing orders or account balance?
+    If you would like to talk to a person, write "connect me to an agent".
