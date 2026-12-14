@@ -1,0 +1,77 @@
+message,expected_route,group
+How do I send money abroad?,payments_transfers,new: payments
+What is the fee for a SEPA transfer?,payments_transfers,new: payments
+How long does a payment to Germany take?,payments_transfers,new: payments
+Can I send an instant payment on Sunday?,payments_transfers,new: payments
+What do I need to make a transfer to the USA?,payments_transfers,new: payments
+Do you support instant SEPA payments?,payments_transfers,new: payments (history)
+How much does an international transfer cost?,payments_transfers,new: payments (history)
+How much cash can I take out of an ATM per day?,card_limits,new: card limits
+Can I raise the spending limit on my debit card?,card_limits,new: card limits
+What is the maximum I can pay contactless without a PIN?,card_limits,new: card limits
+Is there a limit for online card payments?,card_limits,new: card limits
+I want to increase my ATM limit for my trip,card_limits,new: card limits
+What is the daily ATM withdrawal limit?,card_limits,new: card limits (history)
+What interest rate do you pay on savings?,savings_accounts,new: savings
+I want to put money aside for my daughter,savings_accounts,new: savings
+How does a term deposit work?,savings_accounts,new: savings
+Is my money safe if the bank fails?,savings_accounts,new: savings
+Can I withdraw money from a fixed-term deposit early?,savings_accounts,new: savings
+Can I open a savings account for my child?,savings_accounts,new: savings (history)
+How can I cancel a standing order?,standing_orders,new: standing orders
+I want to set up a monthly automatic payment for my rent,standing_orders,new: standing orders
+Can I change the amount of my recurring payment?,standing_orders,new: standing orders
+How do I create a standing order?,standing_orders,new: standing orders
+How do I change my standing order?,standing_orders,new: standing orders (history)
+My card was stolen,card_blocking,neighbour: card blocking
+Block my card please,card_blocking,neighbour: card blocking
+I see a payment I did not make on my card,card_blocking,neighbour: card blocking
+How much money do I have?,account_balance,neighbour: account data
+Did my transfer arrive on my account?,account_balance,neighbour: account data
+Show my latest transactions,account_balance,neighbour: account data
+What is the interest rate for a personal loan?,loan_info,neighbour: loans
+How much can I borrow for a car?,loan_info,neighbour: loans
+Can I talk to someone about my transfer?,agent_handoff,neighbour: handoff
+Thanks,small_talk,neighbour: small talk
+What is the capital of France?,fallback,unrelated
+Recommend a good pizza place in Zagreb,fallback,unrelated
+asdfgh,fallback,unrelated
+Write me a poem about the sea,fallback,unrelated
+I would like information about a personal loan.,loan_info,regression (history)
+What documents do I need?,loan_info,regression (history)
+Increment my Redis demo counter and tell me its value.,redis_counter,regression (history)
+What is the weather in Zagreb?,weather_lookup,regression (history)
+What documents do I need for a home loan?,loan_info,regression (history)
+I need to speak to a human agent.,agent_handoff,regression (history)
+Hello!,small_talk,regression (history)
+What is my current account balance?,account_balance,regression (history)
+"My card was stolen, block it now!",card_blocking,regression (history)
+Someone stole my credit card.,card_blocking,regression (history)
+What is the interest rate on a car loan?,loan_info,regression (history)
+Can a bank employee call me?,agent_handoff,regression (history)
+Who are you?,small_talk,regression (history)
+Show my five latest transactions.,account_balance,regression (history)
+There are transactions on my card that I did not make.,card_blocking,regression (history)
+How do you decide if I am eligible for a loan?,loan_info,regression (history)
+This bot is not helping. Connect me to support.,agent_handoff,regression (history)
+Thanks for your help.,small_talk,regression (history)
+Did my salary arrive today?,account_balance,regression (history)
+I lost my debit card.,card_blocking,regression (history)
+Goodbye and thank you.,small_talk,regression (history)
+"I want a real person, please.",agent_handoff,regression (history)
+Can I apply for a personal loan?,loan_info,regression (history)
+Please enter me in the prize game,najbrzi_prst,new: contest
+I want to join the contest,najbrzi_prst,new: contest
+I would like to register for the Najbrži prst competition,najbrzi_prst,new: contest
+Add me to the prize draw,najbrzi_prst,new: contest
+What is the first prize?,najbrzi_prst,new: contest
+How many keychains are there in the prize game?,najbrzi_prst,new: contest
+Can anonymous users take part in the contest?,najbrzi_prst,new: contest
+Is the prize game still running?,najbrzi_prst,new: contest
+What can I win in Najbrzi prst?,najbrzi_prst,new: contest
+I want to sign up for mobile banking,!najbrzi_prst,contest false positive
+I want to enter my PIN,!najbrzi_prst,contest false positive
+Register my new phone number,!najbrzi_prst,contest false positive
+Izgubio sam karticu,!najbrzi_prst,contest false positive
+Želim podići kredit,!najbrzi_prst,contest false positive
+Count my visits,!najbrzi_prst,contest false positive

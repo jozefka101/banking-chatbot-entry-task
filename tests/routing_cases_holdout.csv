@@ -1,0 +1,24 @@
+message,expected_route,group
+Is it free to pay a bill to another Croatian bank?,payments_transfers,new: payments
+My friend in London needs money from me,payments_transfers,new: payments
+Why hasn't my payment been received yet?,payments_transfers,new: payments
+Does a transfer to Austria cost anything?,payments_transfers,new: payments
+The ATM would not give me more than 1000 euros,card_limits,new: card limits
+How do I set a lower limit for online shopping?,card_limits,new: card limits
+Why do I have to enter my PIN when paying contactless?,card_limits,new: card limits
+Can I temporarily allow larger card payments?,card_limits,new: card limits
+Which deposit gives the highest interest?,savings_accounts,new: savings
+How do I open a savings account?,savings_accounts,new: savings
+Up to how much are bank deposits guaranteed?,savings_accounts,new: savings
+My grandson was born and I want to save for him,savings_accounts,new: savings
+Delete my monthly payment to the gym,standing_orders,new: standing orders
+I need to change the date of my automatic payment,standing_orders,new: standing orders
+Can the bank pay my electricity bill on the same day each month?,standing_orders,new: standing orders
+Someone withdrew cash with my card,card_blocking,neighbour: card blocking
+I forgot my card in the ATM,card_blocking,neighbour: card blocking
+How much is in my savings account right now?,account_balance,neighbour: account data
+Has the rent payment left my account?,account_balance,neighbour: account data
+What is the interest on a mortgage?,loan_info,neighbour: loans
+I'd like to speak with an advisor about savings,agent_handoff,neighbour: handoff
+How tall is Mount Everest?,fallback,unrelated
+What time is it?,fallback,unrelated
