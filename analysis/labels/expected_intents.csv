@@ -1,0 +1,29 @@
+user_message,expected_intent,expected_route,note
+I would like information about a personal loan.,loan_info,loan_info,
+What documents do I need?,loan_info,loan_info,Follow-up; in every conversation it comes right after a personal-loan question
+Increment my Redis demo counter and tell me its value.,redis_counter,redis_counter,
+What is the weather in Zagreb?,weather_lookup,weather_lookup,
+What documents do I need for a home loan?,loan_info,loan_info,
+I need to speak to a human agent.,agent_handoff,agent_handoff,
+Hello!,small_talk,small_talk,
+What is my current account balance?,account_balance,account_balance,Route is correct but the demo cannot serve real data
+"My card was stolen, block it now!",card_blocking,card_blocking,
+Someone stole my credit card.,card_blocking,card_blocking,
+What is the interest rate on a car loan?,loan_info,loan_info,Corpus has no interest rates
+Can a bank employee call me?,agent_handoff,agent_handoff,
+Who are you?,small_talk,small_talk,
+Show my five latest transactions.,account_balance,account_balance,Route is correct but the demo cannot serve real data
+There are transactions on my card that I did not make.,card_blocking,card_blocking,
+How do you decide if I am eligible for a loan?,loan_info,loan_info,
+This bot is not helping. Connect me to support.,agent_handoff,agent_handoff,
+Thanks for your help.,small_talk,small_talk,
+Did my salary arrive today?,account_balance,account_balance,Route is correct but the demo cannot serve real data
+I lost my debit card.,card_blocking,card_blocking,
+Do you support instant SEPA payments?,out_of_scope:payments,fallback,No route covers payments
+How do I change my standing order?,out_of_scope:standing_orders,fallback,No route covers standing orders
+Goodbye and thank you.,small_talk,small_talk,
+What is the daily ATM withdrawal limit?,out_of_scope:card_limits,fallback,No route covers card limits
+"I want a real person, please.",agent_handoff,agent_handoff,
+Can I open a savings account for my child?,out_of_scope:savings,fallback,No route covers savings accounts
+How much does an international transfer cost?,out_of_scope:fees,fallback,No route covers fees
+Can I apply for a personal loan?,loan_info,loan_info,

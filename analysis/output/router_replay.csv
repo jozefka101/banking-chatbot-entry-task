@@ -1,0 +1,29 @@
+user_message,expected_route,current_route,confidence,matched_example,runner_up_route,runner_up_score
+I would like information about a personal loan.,loan_info,loan_info,0.796,What is the interest rate for a personal loan?,,
+What documents do I need?,loan_info,loan_info,0.858,What documents do I need for a loan?,account_balance,0.484
+Increment my Redis demo counter and tell me its value.,redis_counter,redis_counter,0.791,Increase my demo counter,,
+What is the weather in Zagreb?,weather_lookup,weather_lookup,1.000,What is the weather in Zagreb?,,
+What documents do I need for a home loan?,loan_info,loan_info,0.924,What documents do I need for a loan?,,
+I need to speak to a human agent.,agent_handoff,agent_handoff,0.879,Can I speak with an agent?,,
+Hello!,small_talk,small_talk,0.918,Hello,,
+What is my current account balance?,account_balance,account_balance,0.923,What is my account balance?,,
+"My card was stolen, block it now!",card_blocking,card_blocking,0.875,My card was stolen,,
+Someone stole my credit card.,card_blocking,card_blocking,0.869,My card was stolen,,
+What is the interest rate on a car loan?,loan_info,loan_info,0.825,What is the interest rate for a personal loan?,,
+Can a bank employee call me?,agent_handoff,agent_handoff,0.775,Can someone call me?,,
+Who are you?,small_talk,small_talk,1.000,Who are you?,,
+Show my five latest transactions.,account_balance,account_balance,0.896,Show my latest transactions,,
+There are transactions on my card that I did not make.,card_blocking,card_blocking,0.737,Someone used my card without permission,,
+How do you decide if I am eligible for a loan?,loan_info,loan_info,0.905,Am I eligible for a loan?,,
+This bot is not helping. Connect me to support.,agent_handoff,agent_handoff,0.758,This chatbot is not helping,,
+Thanks for your help.,small_talk,small_talk,0.874,Thanks,,
+Did my salary arrive today?,account_balance,account_balance,0.948,Did my salary arrive?,agent_handoff,0.517
+I lost my debit card.,card_blocking,card_blocking,0.865,I lost my card,,
+Do you support instant SEPA payments?,fallback,fallback,0.494,What loans do you offer?,loan_info,0.494
+How do I change my standing order?,fallback,fallback,0.514,Increment my counter,redis_counter,0.514
+Goodbye and thank you.,small_talk,small_talk,0.909,Goodbye,,
+What is the daily ATM withdrawal limit?,fallback,fallback,0.524,How much money do I have?,account_balance,0.524
+"I want a real person, please.",agent_handoff,agent_handoff,0.932,I need a real person,small_talk,0.562
+Can I open a savings account for my child?,fallback,fallback,0.486,Am I eligible for a loan?,loan_info,0.486
+How much does an international transfer cost?,fallback,fallback,0.525,How much money do I have?,account_balance,0.525
+Can I apply for a personal loan?,loan_info,loan_info,0.780,Am I eligible for a loan?,,
